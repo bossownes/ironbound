@@ -13,8 +13,8 @@
     <title>Ironbound · War for the Vale</title>
     <link rel="icon" type="image/svg+xml" href="./crest.svg" />
     <link rel="preload" as="image" href="./vale.png" />
-    <script type="module" crossorigin src="./assets/index-DwYTmHSJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BpUHffkQ.css">
+    <script type="module" crossorigin src="./assets/index-v6k7yjJ4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B0Hh_yDA.css">
   </head>
   <body>
     <canvas id="field" aria-label="Ironbound battlefield"></canvas
@@ -61,7 +61,7 @@
         <span data-tip="Army • Training also reserves a place in your army"
           ><i data-icon="army"></i><b id="pop"></b
         ></span>
-        <span data-tip="Towers • Stand nearby to capture one for +2 gold per second"
+        <span data-tip="Territory • Towers earn +2 gold per second. Fortresses earn +4 and defend themselves."
           ><i data-icon="tower"></i><b id="towers"></b
         ></span>
         <button id="speed" data-tip="Change battle speed"><time></time><small id="pace"></small></button>
@@ -85,6 +85,19 @@
         </button>
       </div>
       <section id="selection" class="frame">
+        <div id="estate" hidden>
+          <div class="estate-head">
+            <strong id="estate-name"></strong><span id="estate-hp"></span
+            ><button id="estate-close" aria-label="Close building controls"><i data-icon="close"></i></button>
+          </div>
+          <button id="improve">
+            <span><b></b><small></small></span><em></em>
+          </button>
+          <div id="dispatch">
+            <button id="plan-rally"><i data-icon="flag"></i><span>Set route</span></button
+            ><button id="clear-rally">Clear</button>
+          </div>
+        </div>
         <div id="groups"></div>
         <div class="roster">
           <button id="all" data-tip="Select your entire army · F">
@@ -99,8 +112,14 @@
           <button data-action="hold" data-tip="Hold position and fight in place · H">
             <i data-icon="hold"></i><span>Hold</span><kbd>H</kbd>
           </button>
-          <button data-action="rally" data-tip="Set where new troops gather · V">
+          <button
+            data-action="rally"
+            data-tip="Set a default rally point · V. Select a training building for its own route."
+          >
             <i data-icon="flag"></i><span>Rally</span><kbd>V</kbd>
+          </button>
+          <button data-action="route" data-tip="Add ground or capture waypoints · Shift + right-click">
+            <i data-icon="route"></i><span>Route</span>
           </button>
           <button data-action="heal" data-tip="Heal nearby allies for 65 health every 42 seconds · C">
             <i data-icon="heal"></i><span>Heal</span><kbd>C</kbd>
