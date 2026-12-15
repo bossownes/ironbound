@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a1b29" />
+    <title>Ironbound · War for the Vale</title>
+    <link rel="icon" type="image/svg+xml" href="./crest.svg" />
+    <link rel="preload" as="image" href="./vale.png" />
+    <script type="module" crossorigin src="./assets/index-DwYTmHSJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpUHffkQ.css">
+  </head>
+  <body>
+    <canvas id="field" aria-label="Ironbound battlefield"></canvas
+    ><canvas id="fx" aria-hidden="true"></canvas>
+    <main id="title">
+      <div id="motes" aria-hidden="true"></div>
+      <article id="brand">
+        <img class="crest" alt="" src="./crest.svg" />
+        <h1>Ironbound</h1>
+        <div class="subtitle">War for the Vale</div>
+        <nav>
+          <button id="continue" class="primary" hidden><span>Continue</span><small></small></button>
+          <button id="campaign" class="primary" disabled>Preparing the vale…</button>
+          <button id="skirmish" disabled><i data-icon="flag"></i>New skirmish</button>
+          <button id="armory"><i data-icon="helm"></i>Armory</button>
+          <button data-open="guide"><i data-icon="book"></i>Field guide</button>
+          <button data-open="settings"><i data-icon="cog"></i>Settings</button>
+        </nav>
+        <p id="loaderror" role="alert"></p>
+      </article>
+      <footer>
+        <span class="rune">◆</span> Single player <span class="ornament"></span> Real-time strategy
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div class="objective frame">
+        <svg viewBox="0 0 58 68" aria-label="Rome" class="standard">
+          <path fill="#162e55" stroke="#e4b867" stroke-width="2" d="M8 6h42v44L29 65 8 50Z" />
+          <path
+            fill="#efc16c"
+            d="m2 5 4-3h46l4 3-4 3H6Zm25 17-4-6 9-3 4 4-5 1v6l16-10-3 8-9 6 10-3-5 6-7 1 4 9-8-3-8 3 4-9-7-1-5-6 10 3-9-6-3-8 16 10ZM23 47h12l-6 8Z"
+          />
+        </svg>
+        <img src="./crest.svg" alt="" />
+        <div>
+          <h2 id="level"></h2>
+          <span id="goal">Destroy the red keep</span>
+        </div>
+      </div>
+      <div class="economy frame">
+        <span data-tip="Gold • Income comes from your keep, mills and captured towers"
+          ><i class="coin"></i><b id="gold"></b><small id="rate"></small
+        ></span>
+        <span data-tip="Army • Training also reserves a place in your army"
+          ><i data-icon="army"></i><b id="pop"></b
+        ></span>
+        <span data-tip="Towers • Stand nearby to capture one for +2 gold per second"
+          ><i data-icon="tower"></i><b id="towers"></b
+        ></span>
+        <button id="speed" data-tip="Change battle speed"><time></time><small id="pace"></small></button>
+        <button id="pause" aria-label="Pause" data-tip="Pause and settings · Esc">
+          <i data-icon="pause"></i>
+        </button>
+      </div>
+      <div id="alerts" aria-live="polite"></div>
+      <div id="map" class="frame">
+        <canvas
+          width="480"
+          height="312"
+          id="mini"
+          aria-label="Minimap. Click to move camera, right-click to command."
+        ></canvas>
+        <button id="keepAlert" hidden data-tip="Return home · Repair your keep in the Forge">
+          <i data-icon="tower"></i><span></span>
+        </button>
+        <button id="home" aria-label="Center on keep" data-tip="Return to your keep · Space">
+          <i data-icon="home"></i>
+        </button>
+      </div>
+      <section id="selection" class="frame">
+        <div id="groups"></div>
+        <div class="roster">
+          <button id="all" data-tip="Select your entire army · F">
+            <i data-icon="army"></i><span id="count"></span><kbd>F</kbd>
+          </button>
+          <div id="squad"></div>
+        </div>
+        <div id="orders">
+          <button data-action="move" data-tip="Move without engaging · M">
+            <i data-icon="move"></i><span>Move</span><kbd>M</kbd>
+          </button>
+          <button data-action="hold" data-tip="Hold position and fight in place · H">
+            <i data-icon="hold"></i><span>Hold</span><kbd>H</kbd>
+          </button>
+          <button data-action="rally" data-tip="Set where new troops gather · V">
+            <i data-icon="flag"></i><span>Rally</span><kbd>V</kbd>
+          </button>
+          <button data-action="heal" data-tip="Heal nearby allies for 65 health every 42 seconds · C">
+            <i data-icon="heal"></i><span>Heal</span><kbd>C</kbd>
+          </button>
+        </div>
+      </section>
+      <section id="commands" class="frame">
+        <div id="queue"></div>
+        <div id="tabs">
+          <button id="recruit" class="active">Recruit</button
+          ><button id="construct">Build <span id="openplots"></span></button><button id="forge">Forge</button>
+        </div>
+        <div id="cards"></div>
+        <button id="inspect" hidden><i data-icon="helm"></i>Open armory</button>
+      </section>
+      <button id="intent" hidden></button>
+      <div id="tip" role="tooltip" hidden></div>
+    </div>
+    <dialog aria-labelledby="heading" id="dialog">
+      <button id="back" aria-label="Back"><i data-icon="close"></i></button>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
