@@ -3,6 +3,10 @@
   <head>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <script defer src="./register.js"></script>
     <meta name="description" content="Lead Rome or the Vale in Ironbound, a single-player real-time strategy game. Play the campaign or start a skirmish in your browser." />
     <meta charset="utf-8" />
     <meta
@@ -13,8 +17,8 @@
     <title>Ironbound · War for the Vale</title>
     <link rel="icon" type="image/svg+xml" href="./crest.svg" />
     <link rel="preload" as="image" href="./vale.png" />
-    <script type="module" crossorigin src="./assets/index-v6k7yjJ4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B0Hh_yDA.css">
+    <script type="module" crossorigin src="./assets/index-D_Anc-8b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DRCdxT39.css">
   </head>
   <body>
     <canvas id="field" aria-label="Ironbound battlefield"></canvas
@@ -35,6 +39,7 @@
         </nav>
         <p id="loaderror" role="alert"></p>
       </article>
+      <button id="installGame" hidden>Install game</button>
       <footer>
         <span class="rune">◆</span> Single player <span class="ornament"></span> Real-time strategy
       </footer>
@@ -70,7 +75,16 @@
         </button>
       </div>
       <div id="alerts" aria-live="polite"></div>
+      <div id="mobileView">
+        <button id="atlas" aria-label="Open tactical map"><i data-icon="atlas"></i></button>
+        <button id="closer" aria-label="Zoom in">+</button>
+        <button id="farther" aria-label="Zoom out">−</button>
+        <button id="clearView" aria-label="Hide command panels" aria-pressed="false">
+          <i data-icon="expand"></i>
+        </button>
+      </div>
       <div id="map" class="frame">
+        <button id="closeAtlas">Tap to jump · Close ×</button>
         <canvas
           width="480"
           height="312"
