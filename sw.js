@@ -1,5 +1,10 @@
-const PREFIX='ironbound:'+self.registration.scope+':',CACHE=PREFIX+'feea65954d3702ee',FILES=["THIRD-PARTY-NOTICES.txt","assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff","assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","assets/cinzel-latin-700-normal-C-gK7hA8.woff","assets/cinzel-latin-700-normal-Dkw14w9r.woff2","assets/index-CGSZRn1T.js","assets/index-DHV-TU-A.css","crest.svg","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","models.glb","register.js","vale.png"]
-// CACHE and FILES are supplied by the Pages build. Switch versions only after the old tabs close.
+const PREFIX='ironbound:'+self.registration.scope+':',CACHE=PREFIX+'f220a3354f170a0d',FILES=["THIRD-PARTY-NOTICES.txt","assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff","assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","assets/cinzel-latin-700-normal-C-gK7hA8.woff","assets/cinzel-latin-700-normal-Dkw14w9r.woff2","assets/index-BHm9_PrS.css","assets/index-D-h5mKt_.js","crest.svg","icon-180.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","models.glb","register.js","vale.png"]
+// A waiting worker has already cached the full release. Only the title screen requests activation.
+const release = '0.2.2'
+self.addEventListener('message', (event) => {
+  if (event.data === 'version') event.ports[0]?.postMessage(release)
+  if (event.data === 'apply') event.waitUntil(self.skipWaiting())
+})
 const root = self.registration.scope
 const paths = new Set(FILES.map((path) => new URL(path, root).href))
 self.addEventListener('install', (event) => {
