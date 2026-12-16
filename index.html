@@ -17,8 +17,8 @@
     <title>Ironbound · War for the Vale</title>
     <link rel="icon" type="image/svg+xml" href="./crest.svg" />
     <link rel="preload" as="image" href="./vale.png" />
-    <script type="module" crossorigin src="./assets/index-CGM8pKkd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-UKGdiQwr.css">
+    <script type="module" crossorigin src="./assets/index-BqDMbtwu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-t8tguv9C.css">
   </head>
   <body>
     <canvas id="field" aria-label="Ironbound battlefield"></canvas
@@ -100,7 +100,7 @@
         </button>
       </div>
       <section id="squad-panel" class="frame" hidden aria-label="Control groups">
-        <button id="add-unit">+ Add a troop</button>
+        <button id="add-unit">Edit squad · Tap troops or drag a box</button>
         <div id="assign"><span>Save</span></div>
         <div id="recall"><span>Recall</span></div>
       </section>
@@ -139,6 +139,7 @@
           <button id="all" data-tip="Select your entire army · F">
             <i data-icon="army"></i><span id="count"></span><kbd>F</kbd>
           </button>
+          <button id="squad-edit" aria-pressed="false" aria-label="Edit squad selection">Squad</button>
           <div id="squad"></div>
         </div>
         <div id="orders">
