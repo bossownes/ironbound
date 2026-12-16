@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <script defer src="./register.js"></script>
-    <meta name="description" content="Lead Rome or the Vale in Ironbound, a single-player real-time strategy game. Play the campaign or start a skirmish in your browser." />
+    <meta name="description" content="Lead Rome or the Vale in Ironbound. Learn in the tutorial, play a campaign or challenge a friend to a private 1v1 in your browser." />
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -17,8 +17,8 @@
     <title>Ironbound · War for the Vale</title>
     <link rel="icon" type="image/svg+xml" href="./crest.svg" />
     <link rel="preload" as="image" href="./vale.png" />
-    <script type="module" crossorigin src="./assets/index-BqM-qkbs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-0YEFDkOB.css">
+    <script type="module" crossorigin src="./assets/index-DIbiDg86.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWEDZlK1.css">
   </head>
   <body>
     <canvas id="field" aria-label="Ironbound battlefield"></canvas
@@ -34,6 +34,7 @@
           <button id="campaign" class="primary" disabled>Preparing the vale…</button>
           <button id="skirmish" disabled><i data-icon="flag"></i>New skirmish</button>
           <button id="tutorial" disabled><i data-icon="route"></i>Tutorial</button>
+          <button id="multiplayer" disabled><i data-icon="army"></i>Multiplayer</button>
           <button id="armory"><i data-icon="helm"></i>Armory</button>
           <button data-open="guide"><i data-icon="book"></i>Field guide</button>
           <button data-open="settings"><i data-icon="cog"></i>Settings</button>
@@ -42,10 +43,11 @@
       </article>
       <button id="installGame" hidden>Install game</button>
       <footer>
-        <span class="rune">◆</span> Single player <span class="ornament"></span> Real-time strategy
+        <span class="rune">◆</span> Solo &amp; private 1v1 <span class="ornament"></span> Real-time strategy
       </footer>
     </main>
     <div id="hud" hidden>
+      <div id="peerPaused" class="frame" role="status" hidden>Opponent paused · Waiting to resume</div>
       <section id="lesson" class="frame" hidden aria-label="Tutorial">
         <div class="lesson-head">
           <strong id="lesson-name"></strong>
